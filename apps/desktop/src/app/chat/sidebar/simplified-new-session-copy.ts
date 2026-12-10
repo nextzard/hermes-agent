@@ -7,6 +7,11 @@ const copy = {
     blank: 'Start blank chat',
     blankHint: 'Uses the default agent on this machine.'
   },
+  ko: {
+    newSessionIn: '새 채팅 시작 위치',
+    blank: '빈 채팅 시작',
+    blankHint: '이 머신의 기본 에이전트를 사용합니다.'
+  },
   fr: {
     newSessionIn: 'Nouvelle discussion avec',
     blank: 'Démarrer une discussion vierge',
@@ -47,10 +52,10 @@ const copy = {
     blank: 'بدء محادثة فارغة',
     blankHint: 'يستخدم الوكيل الافتراضي على هذا الجهاز.'
   }
-} satisfies Record<BundledLocale, { newSessionIn: string; blank: string; blankHint: string }>
+} satisfies Record<BundledLocale | 'ko', { newSessionIn: string; blank: string; blankHint: string }>
 
 export function useNewSessionCopy() {
   const { locale } = useI18n()
 
-  return isBundledLocale(locale) ? copy[locale] : copy.en
+  return locale === 'ko' ? copy.ko : isBundledLocale(locale) ? copy[locale] : copy.en
 }

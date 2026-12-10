@@ -101,10 +101,108 @@ const en = {
     more ? `${name} and ${more} more need setup` : `${name} needs setup`,
 }
 
+const ko = {
+  needsAttention: '주의가 필요합니다',
+  attentionNoProvider: 'AI 공급자가 설정되지 않았습니다. 하나를 추가하면 채팅을 시작할 수 있습니다.',
+  attentionChatApp: (app: string) => `${app}의 연결이 끊겼습니다.`,
+  attentionRoutine: (name: string) => `${name}이(가) 마지막 실행에 실패했습니다.`,
+  fix: '수정',
+  whoItIs: '정체',
+  howItThinks: '사고 방식',
+  whatItCanUse: '사용할 수 있는 것',
+  howItWorksOnItsOwn: '자율 동작 방식',
+  advanced: '고급',
+  nameColor: '이름 및 색상',
+  instructions: '지시문',
+  conversationStyle: '대화 스타일',
+  voice: '음성',
+  aiModel: 'AI 모델',
+  memory: '메모리',
+  memoryDescription: '채팅 사이에 기억하는 내용',
+  usage: '사용량',
+  usageValue: (tokens: string) => `${tokens} 토큰`,
+  providers: 'AI 공급자 및 키',
+  providersDescription: '모든 에이전트가 공유',
+  openInSettings: '설정에서 열기',
+  moreSettings: '더 많은 설정',
+  noModels: '아직 사용 가능한 모델이 없습니다.',
+  settings: '설정',
+  connectedApps: '연결된 앱',
+  connectedAppsDescription: 'Google Docs처럼 읽고 작업할 수 있는 앱',
+  skills: '스킬',
+  skillsDescription: '특정 종류의 작업에 따르는 노하우',
+  skillsValue: (on: number, total: number) => `${total}개 중 ${on}개 켜짐`,
+  actions: '작업',
+  actionsDescription: '웹 검색이나 코드 실행처럼 할 수 있는 일',
+  actionsValue: (n: number) => `${n}개 켜짐`,
+  plugins: '플러그인',
+  pluginsDescription: 'Hermes Market의 추가 기능',
+  pluginsNone: '없음',
+  runsInApp: '앱에서 실행',
+  runsInAppHint: '여기서 켜기·끄기나 제거를 하면 모든 에이전트에 적용됩니다.',
+  websiteLogins: '웹사이트 로그인',
+  websiteLoginsDescription: '내장 브라우저에서 로그인할 수 있는 사이트',
+  chatApps: '채팅 앱',
+  chatAppsDescription: 'Telegram, Discord, Slack에서 대화하세요',
+  notSetUp: '설정되지 않음',
+  routines: '루틴',
+  routinesDescription: '일정에 따라 실행하는 작업',
+  routinesValue: (n: number) => (n === 1 ? '루틴 1개' : `루틴 ${n}개`),
+  routinesFailing: (n: number) => (n === 1 ? '1개 실패' : `${n}개 실패`),
+  askBeforeActing: '실행 전 확인',
+  askBeforeActingDescription: '먼저 사용자에게 확인하는 시점',
+  workspace: '작업 공간',
+  runtimeLimits: '런타임 및 제한',
+  sheetNameColorDescription: '이 에이전트의 모습과 이름입니다.',
+  sheetStyleDescription: '모든 채팅에서 이 에이전트가 보여주는 페르소나입니다.',
+  sheetModelDescription: '이 에이전트가 사고에 사용하는 모델입니다.',
+  sheetAskDescription: '이 에이전트가 행동 전에 확인을 요청하는 시점입니다.',
+  sheetCouldNotSave: '저장하지 못했습니다. 변경 사항이 되돌려졌습니다.',
+  tryAgain: '다시 시도',
+  defaultOption: '기본값',
+  failed: '실패',
+  findMore: '더 찾아보기',
+  turnAllOn: '모두 켜기',
+  turnAllOff: '모두 끄기',
+  undo: '실행 취소',
+  bulkDone: (count: number, on: boolean) =>
+    on ? (count === 1 ? '1개를 켰습니다' : `${count}개를 켰습니다`) : count === 1 ? '1개를 껐습니다' : `${count}개를 껐습니다`,
+  searchPlaceholder: (count: number, noun: string) => `${noun} ${count}개 검색`,
+  on: '켜짐',
+  off: '꺼짐',
+  needsKey: '키 필요',
+  setUp: '설정',
+  noItems: '아직 아무것도 없습니다.',
+  saveFailed: '저장하지 못했습니다. 스위치를 되돌렸습니다.',
+  loadFailed: '이 목록을 불러오지 못했습니다.',
+  retry: '재시도',
+  memoryPageDescription: '채팅 사이에 이 에이전트가 기억하는 내용입니다.',
+  browserPageDescription: '내장 브라우저에서 이 에이전트가 로그인할 수 있는 사이트입니다.',
+  instructionsLeaveTitle: '저장하지 않고 나시겠습니까?',
+  instructionsLeaveDescription: '지시문에 대한 변경 사항이 사라집니다.',
+  keepEditing: '계속 편집',
+  discardChanges: '변경 사항 버리기',
+  instructionsPageDescription: '이 에이전트의 시스템 프롬프트와 페르소나입니다. 모든 새 채팅은 여기서 시작합니다.',
+  generalPageDescription: '이 에이전트의 이름, 폴더, 관리 작업입니다.',
+  workspacePageDescription: '이 에이전트의 작업 위치와 코드 실행 방식입니다.',
+  limitsPageDescription: '이 에이전트 명령의 실행 위치와 실행 범위입니다.',
+  providersPageDescription: '이 에이전트가 모델에 접근할 때 사용하는 계정과 키입니다.',
+  messagingPageDescription: 'Hermes 밖에서 이 에이전트와 대화할 수 있는 채널입니다.',
+  deleteAgentTitle: (name: string) => `${name}을(를) 삭제하시겠습니까?`,
+  deleteAgentDescription:
+    '이 에이전트와 폴더를 채팅, 메모리, 스킬과 함께 삭제합니다. 되돌릴 수 없습니다.',
+  deleteAgent: '에이전트 삭제',
+  machineOffline: (machine: string) => `${machine}의 연결이 끊겼습니다. 다시 연결되면 설정이 다시 표시됩니다.`,
+  couldNotLoad: '불러오지 못했습니다',
+  needsSetupSummary: (name: string, more: number) =>
+    more ? `${name} 외 ${more}개가 설정이 필요합니다` : `${name}의 설정이 필요합니다`,
+}
+
 export type AgentOverviewCopy = typeof en
 
 const copy = {
   en,
+  ko,
   fr: {
     needsAttention: 'Nécessite votre attention',
     attentionNoProvider: 'Aucun fournisseur d’IA n’est configuré. Ajoutez-en un pour commencer.',
@@ -866,9 +964,10 @@ const copy = {
     needsSetupSummary: (name: string, more: number) =>
       more ? `${name} و${more} أخرى تحتاج إلى إعداد` : `${name} يحتاج إلى إعداد`,
   }
-} satisfies Record<BundledLocale, AgentOverviewCopy>
+} satisfies Record<BundledLocale | 'ko', AgentOverviewCopy>
 
-export const agentOverviewCopy = (locale: string) => (isBundledLocale(locale) ? copy[locale] : copy.en)
+export const agentOverviewCopy = (locale: string) =>
+  locale === 'ko' ? copy.ko : isBundledLocale(locale) ? copy[locale] : copy.en
 
 export function useAgentOverviewCopy() {
   const { locale } = useI18n()

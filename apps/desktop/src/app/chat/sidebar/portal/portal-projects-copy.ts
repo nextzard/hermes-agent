@@ -40,7 +40,7 @@ export interface PortalProjectsCopy {
   importNothing: string
 }
 
-const COPY: Record<BundledLocale, PortalProjectsCopy> = {
+const COPY: Record<BundledLocale | 'ko', PortalProjectsCopy> = {
   en: {
     newChat: 'New chat',
     newChatIn: project => `New chat in ${project}`,
@@ -78,6 +78,44 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
       `Synced ${imported} chat${imported === 1 ? '' : 's'}; ${failed} failed and can be retried.`,
     importDone: count => `Synced ${count} local project filing${count === 1 ? '' : 's'} to this Hermes.`,
     importNothing: 'All local project filings were already synced or no longer apply.'
+  },
+  ko: {
+    newChat: '새 채팅',
+    newChatIn: project => `${project}의 새 채팅`,
+    projectActions: project => `프로젝트 작업: ${project}`,
+    renameLabel: project => `${project} 이름 바꾸기`,
+    addFolder: '폴더 추가…',
+    attachFolder: '폴더 연결…',
+    choosingFolder: '폴더 선택 중…',
+    removeFolder: '폴더 연결 해제',
+    deleteProject: '프로젝트 삭제',
+    deleteConfirmTitle: project => `“${project}”을(를) 삭제하시겠습니까?`,
+    attachedFolderToast: project => `${project}에 폴더를 연결했습니다.`,
+    deletedToast: project => `${project}을(를) 삭제했습니다.`,
+    createdToast: project => `${project}을(를) 만들었습니다.`,
+    createTitle: '새 프로젝트 만들기',
+    createForAgent: agent => `${agent}의 프로젝트를 만듭니다.`,
+    createForAgentAndMove: (agent, session) => `${agent}의 프로젝트를 만들고 ${session}을(를) 이동합니다.`,
+    nameLabel: '이름',
+    namePlaceholder: '출시 준비',
+    nameTooLong: max => `사이드바에 표시되도록 ${max}자 이내로 입력하세요.`,
+    nameDuplicate: name => `이 에이전트에 “${name}” 프로젝트가 이미 있습니다.`,
+    undo: '실행 취소',
+    folderLabel: '폴더',
+    optionalLabel: '선택 사항',
+    folderHint: '이 프로젝트의 새 채팅은 Git과 파일 도구가 연결된 상태로 이 폴더에서 시작합니다.',
+    creating: '만드는 중…',
+    createAndMove: '만들고 이동',
+    createProject: '프로젝트 만들기',
+    importPrompt: count => `로컬에서 프로젝트로 정리한 채팅 ${count}개를 이 Hermes에 동기화하시겠습니까?`,
+    importSync: '동기화',
+    importSyncing: '동기화 중…',
+    importDismiss: '닫기',
+    importRetry: count => `로컬에서 정리한 채팅 ${count}개 동기화 중…`,
+    importPartial: (imported, failed) =>
+      `채팅 ${imported}개를 동기화했습니다. ${failed}개는 실패했으며 다시 시도할 수 있습니다.`,
+    importDone: count => `로컬에서 정리한 채팅 ${count}개를 이 Hermes에 동기화했습니다.`,
+    importNothing: '모든 로컬 프로젝트 정리가 이미 동기화되었거나 더 이상 적용되지 않습니다.'
   },
   fr: {
     newChat: 'Nouvelle discussion',
@@ -385,7 +423,7 @@ const COPY: Record<BundledLocale, PortalProjectsCopy> = {
 }
 
 export function portalProjectsCopy(locale: string): PortalProjectsCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
 export function usePortalProjectsCopy(): PortalProjectsCopy {

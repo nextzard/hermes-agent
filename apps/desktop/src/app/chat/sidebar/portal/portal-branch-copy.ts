@@ -15,13 +15,20 @@ export interface PortalBranchCopy {
   untitledChat: string
 }
 
-const COPY: Record<BundledLocale, PortalBranchCopy> = {
+const COPY: Record<BundledLocale | 'ko', PortalBranchCopy> = {
   en: {
     moreBranches: count => (count === 1 ? '1 more branch' : `${count} more branches`),
     branchOf: parentTitle => `branch of ${parentTitle}`,
     branchedFrom: { before: 'Branched from ', after: '' },
     openParentChat: parentTitle => `Open parent chat: ${parentTitle}`,
     untitledChat: 'Untitled chat'
+  },
+  ko: {
+    moreBranches: count => `외 ${count}개 분기`,
+    branchOf: parentTitle => `${parentTitle}의 분기`,
+    branchedFrom: { before: '다음에서 분기: ', after: '' },
+    openParentChat: parentTitle => `상위 채팅 열기: ${parentTitle}`,
+    untitledChat: '제목 없는 채팅'
   },
   zh: {
     moreBranches: count => `还有 ${count} 个分支`,
@@ -92,7 +99,7 @@ const COPY: Record<BundledLocale, PortalBranchCopy> = {
 }
 
 export function portalBranchCopyFor(locale: string): PortalBranchCopy {
-  return isBundledLocale(locale) ? COPY[locale] : COPY.en
+  return locale === 'ko' ? COPY.ko : isBundledLocale(locale) ? COPY[locale] : COPY.en
 }
 
 export function usePortalBranchCopy(): PortalBranchCopy {

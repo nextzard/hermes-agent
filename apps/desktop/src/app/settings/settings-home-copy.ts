@@ -41,7 +41,7 @@ export interface SettingsHomeCopy {
   rows: Record<SettingsHomeRowId, string>
 }
 
-const COPY: Record<BundledLocale, SettingsHomeCopy> = {
+const COPY: Record<BundledLocale | 'ko', SettingsHomeCopy> = {
   en: {
     description: {
       firstVisit:
@@ -91,6 +91,57 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       about: 'Your version, and getting the latest one',
       documentation: 'Guides and answers on the Hermes website',
       advanced: 'Startup, limits, import and export, and other technical options'
+    }
+  },
+  ko: {
+    description: {
+      firstVisit:
+        'Hermes가 모든 에이전트에 걸쳐 어떻게 일하는지 보여줍니다. 개별 에이전트의 설정은 해당 에이전트 페이지에 있습니다.',
+      dismissed:
+        '이 설정은 모든 에이전트에 적용됩니다. 각 에이전트에는 사용하는 모델과 연결하는 공급자에 대한 고유한 설정이 있습니다.'
+    },
+    agentSettingsLink: '에이전트 설정으로 이동',
+    banner: {
+      title: '이 설정은 모든 에이전트에 적용됩니다',
+      body: '각 에이전트에도 고유한 설정이 있습니다: AI 모델, 지시문, 도구, 그리고 먼저 확인을 요청하는 시점이 그렇습니다. 에이전트 페이지에서 변경하세요.',
+      dismiss: '알겠습니다',
+      agentSettings: '에이전트 설정으로 이동'
+    },
+    sections: {
+      account: {
+        title: '계정과 데이터',
+        description: '로그인한 계정, 요금제, 사용량, 이전 채팅입니다.'
+      },
+      models: {
+        title: 'AI 모델',
+        description: '이 에이전트가 AI 모델에 접근할 때 사용하는 계정과 키입니다.'
+      },
+      look: {
+        title: '화면과 느낌',
+        description: 'Hermes의 모습과 주의를 끄는 방식입니다.'
+      },
+      computers: {
+        title: '내 컴퓨터',
+        description: '에이전트가 실행되는 곳과 Hermes가 그곳에서 잘 작동하는지 여부입니다.'
+      },
+      help: {
+        title: '도움말 및 고급',
+        description: '업데이트, 가이드, 고급 사용자 옵션입니다. 대부분은 고급 설정이 필요 없습니다.'
+      }
+    },
+    rows: {
+      billing: '내 Nous 계정, 요금제, 결제',
+      usage: '모델별·에이전트별 AI 사용량',
+      sessions: '오래된 채팅 보관, 새 채팅이 시작되는 위치',
+      providers: '활성 에이전트가 AI 모델에 접근할 때 사용하는 계정과 API 키를 관리합니다.',
+      appearance: '라이트 또는 다크, 텍스트 크기, 언어, 배경',
+      notifications: 'Hermes가 도움이 필요할 때 보내는 알림과 소리',
+      keybinds: '자주 쓰는 동작의 단축키와 변경 방법',
+      gateway: '에이전트가 실행되는 컴퓨터, 추가로 연결하는 방법',
+      system: '이 컴퓨터에서 Hermes가 잘 작동하는지 확인하고 문제를 해결',
+      about: '현재 버전과 최신 버전 받기',
+      documentation: 'Hermes 웹사이트의 가이드와 도움말',
+      advanced: '시작, 제한, 가져오기 및 내보내기 등 기술적 옵션'
     }
   },
   fr: {
@@ -504,7 +555,7 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
 }
 
 export function settingsHomeCopy(locale: string): SettingsHomeCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
 export function useSettingsHomeCopy(): SettingsHomeCopy {

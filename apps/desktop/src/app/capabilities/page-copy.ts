@@ -3,11 +3,16 @@ import { type BundledLocale, isBundledLocale, useI18n } from '@/i18n'
 /** The redesigned Capabilities heading's description (Figma 919:9095). */
 // What the page is, then the hand-off to one agent's switches: the sentence is split around the
 // inline "Agent settings" link, so each locale supplies what surrounds it.
-const DESCRIPTION: Record<BundledLocale, readonly [what: string, before: string, after: string]> = {
+const DESCRIPTION: Record<BundledLocale | 'ko', readonly [what: string, before: string, after: string]> = {
   en: [
     'Everything Hermes can use: what exists, what’s allowed, and what’s signed in.',
     ' To turn something on or off for one agent, open ',
     '.'
+  ],
+  ko: [
+    'Hermes가 사용할 수 있는 모든 것: 무엇이 있고, 무엇이 허용되며, 무엇에 로그인돼 있는지.',
+    '에이전트 하나에 대해 항목을 켜거나 끄려면 ',
+    ' 페이지를 여세요.'
   ],
   fr: [
     'Tout ce que Hermes peut utiliser : ce qui existe, ce qui est autorisé et ce qui est connecté.',
@@ -57,7 +62,7 @@ export interface CapabilitiesPageCopy {
 
 export function useCapabilitiesPageCopy(managedHere = false): CapabilitiesPageCopy {
   const { locale } = useI18n()
-  const [what, before, after] = DESCRIPTION[isBundledLocale(locale) ? locale : 'en']
+  const [what, before, after] = locale === 'ko' ? DESCRIPTION.ko : DESCRIPTION[isBundledLocale(locale) ? locale : 'en']
 
   return managedHere ? { what } : { what, beforeAgentSettings: before, afterAgentSettings: after }
 }

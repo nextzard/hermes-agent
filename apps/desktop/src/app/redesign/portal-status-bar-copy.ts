@@ -18,6 +18,13 @@ const copy = {
     reorderInstructions:
       'To move this item, press Space or Enter. Use the arrow keys to move it, Space or Enter to drop it, or Escape to cancel.'
   },
+  ko: {
+    collapse: '상태 표시줄 접기',
+    open: '상태 표시줄 열기',
+    resetOrder: '순서 초기화',
+    reorderInstructions:
+      '이 항목을 이동하려면 Space 또는 Enter를 누르세요. 화살표 키로 이동하고, Space 또는 Enter로 놓거나 Escape로 취소하세요.'
+  },
   fr: {
     collapse: 'Réduire la barre d’état',
     open: 'Ouvrir la barre d’état',
@@ -72,10 +79,10 @@ const copy = {
     reorderInstructions:
       'لنقل هذا العنصر، اضغط على مسافة أو Enter. استخدم مفاتيح الأسهم لنقله، ومسافة أو Enter لإفلاته، أو Escape للإلغاء.'
   }
-} satisfies Record<BundledLocale, StatusBarCopy>
+} satisfies Record<BundledLocale | 'ko', StatusBarCopy>
 
 export function usePortalStatusBarCopy(): StatusBarCopy {
   const { locale } = useI18n()
 
-  return isBundledLocale(locale) ? copy[locale] : copy.en
+  return locale === 'ko' ? copy.ko : isBundledLocale(locale) ? copy[locale] : copy.en
 }

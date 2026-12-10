@@ -10,7 +10,7 @@ export interface RedesignNavigationCopy {
   agentSettingsDescription: string
 }
 
-const COPY: Record<BundledLocale, RedesignNavigationCopy> = {
+const COPY: Record<BundledLocale | 'ko', RedesignNavigationCopy> = {
   en: {
     accountPlan: 'Account & Plan',
     gateways: 'Machines',
@@ -18,6 +18,14 @@ const COPY: Record<BundledLocale, RedesignNavigationCopy> = {
     about: 'About & Updates',
     agentSettings: 'Agent settings',
     agentSettingsDescription: 'Model, safety, memory and more, per agent'
+  },
+  ko: {
+    accountPlan: '계정 및 요금제',
+    gateways: '머신',
+    sessions: '채팅 및 기록',
+    about: '정보 및 업데이트',
+    agentSettings: '에이전트 설정',
+    agentSettingsDescription: '모델, 안전, 메모리 등, 에이전트별 설정'
   },
   fr: {
     accountPlan: 'Compte et forfait',
@@ -86,5 +94,5 @@ const COPY: Record<BundledLocale, RedesignNavigationCopy> = {
 }
 
 export function redesignNavigationCopy(locale: string): RedesignNavigationCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }

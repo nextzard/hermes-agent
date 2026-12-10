@@ -22,7 +22,7 @@ export interface AppearanceAdvancedCopy {
   welcome: Row
 }
 
-const COPY: Record<BundledLocale, AppearanceAdvancedCopy> = {
+const COPY: Record<BundledLocale | 'ko', AppearanceAdvancedCopy> = {
   en: {
     groups: { text: 'Text', chat: 'Chat', layout: 'Layout', device: 'This device' },
     interfaceScale: ['Interface scale', 'Sizes menus and controls. Ctrl/Cmd + and − work too.'],
@@ -40,6 +40,24 @@ const COPY: Record<BundledLocale, AppearanceAdvancedCopy> = {
     timeline: ['Thread timeline', 'Navigation bars along the right edge of a conversation.'],
     pricing: ['Model pricing', 'Show per-million-token prices in the model picker.'],
     welcome: ['Welcome screen', 'Wordmark and prompt on an empty chat.']
+  },
+  ko: {
+    groups: { text: '텍스트', chat: '채팅', layout: '레이아웃', device: '이 기기' },
+    interfaceScale: ['인터페이스 크기', '메뉴와 조작 요소의 크기를 조절합니다. Ctrl/Cmd +와 −도 작동합니다.'],
+    chatFont: ['채팅 글꼴', 'OpenDyslexic처럼 읽기 쉬운 글꼴로 바꿉니다.'],
+    textDirection: ['텍스트 방향', '자동은 각 문단의 첫 글자를 따릅니다. 코드는 항상 왼쪽부터 오른쪽입니다.'],
+    toolCalls: ['도구 호출', '간단히는 원본 데이터를 숨기고, 기술적으로는 입력과 출력 전체를 보여줍니다.'],
+    hideCodeDiffs: ['코드 차이 숨기기', '파일 변경을 추가·삭제된 줄 수의 한 줄 요약으로 표시합니다.'],
+    linkPreviews: ['링크 미리보기', 'YouTube, X 같은 사이트의 미디어 삽입입니다.'],
+    reactions: ['메시지 리액션', '메시지에 이모지 반응을 주고받습니다.'],
+    vibeHearts: ['하트 효과', '감사를 전하면 하트가 떠오릅니다.'],
+    bubble: ['메시지 말풍선 투명도', '0%에서는 채우고, 100%에서는 테두리만 표시합니다.'],
+    collapseThinking: ['생각 접기', 'Hermes의 추론을 펼치기 전까지 접어 둡니다.'],
+    density: ['간격', '목록과 사이드바에서 행이 차지하는 공간입니다.'],
+    readingWidth: ['읽기 너비', '넓은 화면에서 채팅 메시지와 작성창이 얼마나 넓어질지 정합니다.'],
+    timeline: ['스레드 타임라인', '대화 오른쪽 가장자리에 있는 탐색 막대입니다.'],
+    pricing: ['모델 가격', '모델 선택기에 100만 토큰당 가격을 표시합니다.'],
+    welcome: ['환영 화면', '빈 채팅에 표시되는 로고와 안내입니다.']
   },
   fr: {
     groups: { text: 'Texte', chat: 'Discussion', layout: 'Disposition', device: 'Cet appareil' },
@@ -215,11 +233,12 @@ const COPY: Record<BundledLocale, AppearanceAdvancedCopy> = {
 }
 
 export function appearanceAdvancedCopy(locale: string): AppearanceAdvancedCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
-const READING_WIDTH_LABELS: Record<BundledLocale, { comfortable: string; wide: string; full: string }> = {
+const READING_WIDTH_LABELS: Record<BundledLocale | 'ko', { comfortable: string; wide: string; full: string }> = {
   en: { comfortable: 'Comfortable', wide: 'Wide', full: 'Full' },
+  ko: { comfortable: '보통', wide: '넓게', full: '전체 너비' },
   fr: { comfortable: 'Confortable', wide: 'Large', full: 'Plein' },
   de: { comfortable: 'Komfortabel', wide: 'Breit', full: 'Voll' },
   es: { comfortable: 'Cómodo', wide: 'Ancho', full: 'Completo' },
@@ -231,5 +250,5 @@ const READING_WIDTH_LABELS: Record<BundledLocale, { comfortable: string; wide: s
 }
 
 export function readingWidthLabels(locale: string): { comfortable: string; wide: string; full: string } {
-  return READING_WIDTH_LABELS[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? READING_WIDTH_LABELS.ko : READING_WIDTH_LABELS[isBundledLocale(locale) ? locale : 'en']
 }

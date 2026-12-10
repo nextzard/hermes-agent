@@ -82,6 +82,55 @@ const en: DesignSystemCopy = {
   stillToUnifyIntro: 'Where the implementation still differs from the language, from DESIGN.md, which owns the list.'
 }
 
+const ko: DesignSystemCopy = {
+  title: '디자인 시스템',
+  description:
+    '리디자인의 기반이 되는 토큰과 프리미티브를, 이를 제공하는 코드에서 가져왔습니다. Figma가 방향을 정하며, 이 페이지·토큰·DESIGN.md이 기준입니다.',
+  contents: '목차',
+  preview: '미리보기',
+  previewNote: '이 설정은 모양 설정을 변경합니다.',
+  mode: '모드',
+  light: '라이트',
+  dark: '다크',
+  accent: '강조색',
+  tokens: '토큰',
+  tokensIntro:
+    'src/app/redesign/tokens의 모든 토큰을 CSS에서 읽어 옵니다. 값은 현재 테마로 계산되며, 이름을 선택하면 복사됩니다.',
+  tokenCount: count => `토큰 ${count}개`,
+  families: {
+    raw: '프리미티브',
+    color: '색상',
+    type: '타입',
+    space: '공간과 레이아웃',
+    shape: '형태',
+    motion: '모션',
+    layers: '레이어',
+    bridge: '브리지',
+    sidebar: '채팅 사이드바',
+    tailwind: '유틸리티'
+  },
+  copyName: name => `${name} 복사`,
+  components: '컴포넌트',
+  componentsIntro:
+    'src/components/ui의 프리미티브와 페이지 프레임을 변형과 상태별로 실시간으로 렌더링합니다.',
+  groups: {
+    actions: '액션',
+    inputs: '입력',
+    overlays: '오버레이',
+    feedback: '피드백',
+    layout: '레이아웃',
+    text: '텍스트',
+    icons: '아이콘'
+  },
+  notShown: '표시하지 않는 항목',
+  notShownIntro: '이 페이지에서 렌더링하지 않는 src/components/ui의 파일과 그 이유입니다.',
+  contentSystem: '콘텐츠 시스템',
+  contentSystemIntro:
+    '섹션과 그 행, 알림, 사용량 행이 하나의 텍스트 가장자리와 한 글꼴 계열, 두 크기를 공유하는 방식입니다.',
+  stillToUnify: '통일이 남은 부분',
+  stillToUnifyIntro: '구현이 아직 디자인 언어와 다른 부분입니다. 목록은 DESIGN.md가 관리합니다.'
+}
+
 const fr: DesignSystemCopy = {
   title: 'Système de design',
   description:
@@ -464,10 +513,10 @@ const ar: DesignSystemCopy = {
   stillToUnifyIntro: 'حيث ما زال التنفيذ يختلف عن اللغة، وفق DESIGN.md الذي يحتفظ بالقائمة.'
 }
 
-const COPY: Record<BundledLocale, DesignSystemCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale | 'ko', DesignSystemCopy> = { en, ko, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
 
 export function designSystemCopy(locale: string): DesignSystemCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
 export function useDesignSystemCopy(): DesignSystemCopy {

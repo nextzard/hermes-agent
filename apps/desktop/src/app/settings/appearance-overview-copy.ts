@@ -14,7 +14,7 @@ interface AppearanceOverviewCopy {
   advancedDescription: string
 }
 
-const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
+const COPY: Record<BundledLocale | 'ko', AppearanceOverviewCopy> = {
   en: {
     intro: 'Choose how Hermes looks. The basics are below; everything else lives in Advanced.',
     reading: 'Reading & display',
@@ -27,6 +27,19 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     artwork: 'Background artwork',
     artworkDescription: 'Paints an artwork behind the app. Off leaves the plain background and its grain.',
     advancedDescription: 'Themes, scale, fonts, chat details and window layout'
+  },
+  ko: {
+    intro: 'Hermes의 모습을 선택하세요. 기본 설정은 아래에 있고, 나머지는 고급에 있습니다.',
+    reading: '읽기 및 표시',
+    size: '글자 크기',
+    sizeDescription: '채팅과 작성창의 글자 크기를 조절합니다.',
+    defaultBadge: '기본값',
+    languageDescription: '인터페이스 언어입니다. 채팅은 입력한 언어를 유지합니다.',
+    tips: '팁 및 안내 투어',
+    tipsDescription: '앱에 익숙해질 때까지 가끔 팁을 표시합니다. 30일 후에는 꺼집니다.',
+    artwork: '배경 아트워크',
+    artworkDescription: '앱 배경에 아트워크를 표시합니다. 끄면 단색 배경과 그 질감만 남습니다.',
+    advancedDescription: '테마, 배율, 글꼴, 채팅 세부 정보 및 창 레이아웃'
   },
   zh: {
     intro: '选择 Hermes 的外观。下方是基本选项，其他设置都在「高级」中。',
@@ -119,5 +132,5 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
 }
 
 export function appearanceOverviewCopy(locale: string): AppearanceOverviewCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }

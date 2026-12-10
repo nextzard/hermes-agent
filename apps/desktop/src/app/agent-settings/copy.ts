@@ -33,6 +33,37 @@ const copy = {
     connected: 'Connected',
     disconnected: 'Disconnected'
   },
+  ko: {
+    back: '채팅으로 돌아가기',
+    overview: '개요',
+    history: '기록',
+    openChat: '에이전트와 채팅',
+    behavior: '동작',
+    instructions: '지시문',
+    channels: '채널',
+    viewHistory: '기록에서 모두 보기',
+    capabilities: '기능',
+    tools: '도구',
+    skills: '스킬',
+    connectors: '커넥터 & MCP',
+    memory: '메모리',
+    provider: '공급자',
+    connections: '연결',
+    voice: '음성',
+    model: '모델',
+    primary: '기본',
+    fallbacks: '대체 모델',
+    approvals: '접근',
+    approvalMode: '승인 모드',
+    recent: '최근 활동',
+    openAgent: '에이전트 열기',
+    openAgentDescription: '이 에이전트를 열면 개요를 확인하고 설정을 변경할 수 있습니다.',
+    unavailable: '사용 불가',
+    retry: '재시도',
+    configured: '구성됨',
+    connected: '연결됨',
+    disconnected: '연결 끊김'
+  },
   fr: {
     back: 'Retour à la discussion',
     overview: 'Vue d’ensemble',
@@ -281,9 +312,10 @@ const copy = {
     connected: 'متصل',
     disconnected: 'غير متصل'
   }
-} satisfies Record<BundledLocale, Record<string, string>>
+} satisfies Record<BundledLocale | 'ko', Record<string, string>>
 
-export const agentSettingsCopy = (locale: string) => (isBundledLocale(locale) ? copy[locale] : copy.en)
+export const agentSettingsCopy = (locale: string) =>
+  locale === 'ko' ? copy.ko : copy[isBundledLocale(locale) ? locale : 'en']
 
 export function useAgentSettingsCopy() {
   const { locale } = useI18n()

@@ -55,6 +55,40 @@ const copy = {
       limits: 'Where this agent’s commands run, and how far a run can go.'
     }
   },
+  ko: {
+    general: '일반',
+    access: '접근',
+    runtime: '런타임',
+    limits: '런타임 및 제한',
+    browser: '브라우저 및 로그인',
+    providers: '공급자 및 키',
+    safety: '안전 및 승인',
+    invalid: '이 설정은 이 에이전트에 속하지 않습니다. 아래에서 섹션을 선택하세요.',
+    soulDescription: '일반 텍스트 또는 Markdown. 변경 사항은 새 채팅에 적용됩니다.',
+    characters: '문자 수',
+    voiceGroups: { conversation: '대화', listening: '듣기', speaking: '말하기' },
+    voiceAdvancedDescription: '녹음, 전사 및 공급자 옵션',
+    voiceModeDescription:
+      'Chained: 음성 인식, 에이전트, 음성 합성 순으로 처리합니다. GPT-Live: 실제 작업을 에이전트에 넘기는 실시간 음성 모델 하나를 사용합니다.',
+    descriptions: {
+      general: '이 에이전트의 이름, 색상, 실행 위치입니다.',
+      instructions: '이 에이전트의 시스템 프롬프트와 페르소나입니다. 모든 새 채팅은 여기서 시작합니다.',
+      model: '이 에이전트가 사용하는 모델과 모델 실패 시의 동작입니다.',
+      chat: '이 에이전트가 응답하고 보낸 내용을 처리하는 방식입니다.',
+      memory: '채팅 사이에 이 에이전트가 기억하는 것과 긴 채팅 처리 방식입니다.',
+      voice: '이 에이전트가 듣고 음성으로 응답하는 방식입니다.',
+      tools: '이 에이전트가 사용하지 않을 도구는 끄세요.',
+      skills: '이 에이전트가 사용할 스킬을 선택합니다.',
+      plugins: '이 에이전트에 설치된 플러그인입니다.',
+      messaging: 'Hermes 밖에서 이 에이전트와 대화할 수 있는 채널입니다.',
+      schedules: '이 에이전트가 예약 실행하는 작업과 결과 전송 위치입니다.',
+      safety: '이 에이전트가 먼저 확인을 요청하는 시점과 접근할 수 있는 범위입니다.',
+      browser: '이 에이전트가 사용할 수 있는 저장된 로그인과 브라우저 동작입니다.',
+      providers: '이 에이전트가 모델에 접근할 때 사용하는 계정과 키입니다.',
+      workspace: '이 에이전트의 작업 위치와 코드 실행 방식입니다.',
+      limits: '이 에이전트 명령의 실행 위치와 실행 범위입니다.'
+    }
+  },
   fr: {
     general: 'Général',
     access: 'Accès',
@@ -327,10 +361,11 @@ const copy = {
       limits: 'مكان تنفيذ أوامر هذا الوكيل وحدود كل تشغيل.'
     }
   }
-} satisfies Record<BundledLocale, EditorCopy>
+} satisfies Record<BundledLocale | 'ko', EditorCopy>
 
 const duplicate = {
   en: 'Duplicate',
+  ko: '복제',
   fr: 'Dupliquer',
   de: 'Duplizieren',
   es: 'Duplicar',
@@ -339,7 +374,7 @@ const duplicate = {
   'zh-hant': '複製',
   ru: 'Дублировать',
   ar: 'تكرار'
-} satisfies Record<BundledLocale, string>
+} satisfies Record<BundledLocale | 'ko', string>
 
 interface GeneralCopy {
   identity: string
@@ -384,6 +419,27 @@ const general = {
     defaultAgentDescription: 'Used for new chats when you don’t pick an agent.',
     isDefaultAgentDescription:
       'Used for new chats when you don’t pick an agent. To change it, make another agent the default.'
+  },
+  ko: {
+    identity: '정체성',
+    nameDescription: '에이전트 목록과 채팅 헤더에 표시됩니다.',
+    profile: '파일',
+    folder: '에이전트 폴더',
+    folderDescription: '이 에이전트의 설정, SOUL.md, 메모리가 있는 위치입니다.',
+    manage: '관리',
+    duplicateDescription: '이 에이전트의 복사본으로 새 에이전트를 만듭니다.',
+    deleteTitle: '에이전트 삭제',
+    deleteDescription: '이 에이전트와 설정을 영구적으로 삭제합니다.',
+    color: '색상',
+    colorDescription: '목록에서 이 에이전트에 색을 입힙니다.',
+    colorSwatch: '색상',
+    envKeys: '환경 변수',
+    envKeysDescription: '이 에이전트 .env 파일의 변수와 API 키입니다.',
+    editKeys: '키 편집',
+    defaultAgent: '기본 에이전트',
+    defaultAgentDescription: '에이전트를 선택하지 않은 새 채팅에서 사용됩니다.',
+    isDefaultAgentDescription:
+      '에이전트를 선택하지 않은 새 채팅에서 사용됩니다. 변경하려면 다른 에이전트를 기본으로 지정하세요.'
   },
   fr: {
     identity: 'Identité',
@@ -551,10 +607,10 @@ const general = {
     isDefaultAgentDescription:
       'يُستخدم في المحادثات الجديدة عندما لا تختار وكيلًا. لتغييره، اجعل وكيلًا آخر هو الافتراضي.'
   }
-} satisfies Record<BundledLocale, GeneralCopy>
+} satisfies Record<BundledLocale | 'ko', GeneralCopy>
 
 export const agentSettingsEditorCopy = (locale: string) => {
-  const bundled = isBundledLocale(locale) ? locale : 'en'
+  const bundled = locale === 'ko' ? 'ko' : isBundledLocale(locale) ? locale : 'en'
 
   return { ...copy[bundled], duplicate: duplicate[bundled], generalPage: general[bundled] }
 }

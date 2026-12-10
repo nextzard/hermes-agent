@@ -112,6 +112,60 @@ const en: DiscoveryCopy = {
   formerlyLine: classic => `Formerly ${classic}`
 }
 
+const ko: DiscoveryCopy = {
+  classicNames: {
+    sessions: '세션',
+    profiles: '프로필',
+    artifacts: '아티팩트',
+    cron: '크론 작업',
+    gateways: '게이트웨이'
+  },
+  tray: {
+    title: '알림',
+    heading: '알림 및 업데이트',
+    unseen: '새 소식 있음',
+    empty: '지금은 새 소식이 없습니다.',
+    newBadge: '새',
+    markAllRead: '모두 읽음으로 표시',
+    dismiss: '닫기',
+    footnote: '업데이트는 지울 때까지 여기에 남아 있습니다.',
+    openIntroduction: '소개 열기'
+  },
+  renameItem: {
+    title: 'Hermes에 새 모습이 생겼습니다',
+    description: '새 이름과 작업의 위치를 확인하세요',
+    action: '열기'
+  },
+  updateItem: { title: '업데이트 있음', description: '준비되면 설치하세요', action: '업데이트' },
+  routineResult: { description: (agent, when) => `${agent} · ${when} 완료`, action: '열기' },
+  newVersion: {
+    eyebrow: '업데이트 준비 완료',
+    title: 'Hermes의 새 버전이 준비되었습니다',
+    description: '새 채팅을 시작하면 적용됩니다. 지금 하고 있는 작업은 사라지지 않습니다.',
+    notice: 'Hermes의 새 버전이 준비되었습니다. 새 채팅을 시작하면 적용됩니다.',
+    refresh: '지금 새로 고침',
+    later: '나중에'
+  },
+  renameSplash: {
+    eyebrow: '다시 만나서 / 바뀐 것들',
+    title: 'Hermes에 새 모습이 생겼습니다',
+    subtitle: '이름은 새롭게, 개념은 익숙하게. 행을 선택하면 새 위치를 볼 수 있습니다.',
+    listLabel: '이름이 바뀐 항목',
+    renamed: (classic, current) => `${classic}, 이제 ${current}`,
+    lines: {
+      chats: '각 채팅은 그 채팅을 실행한 에이전트 아래에 있습니다',
+      agents: '설정과 메모리를 갖춘 나만의 전문가',
+      library: '에이전트가 만드는 모든 것',
+      routines: '일정에 따라 계속 실행되는 작업',
+      machines: '에이전트가 실행되는 곳'
+    },
+    atLeast: count => `${count}+`,
+    footnote: '탐색 항목을 클릭하거나 Esc를 눌러 닫으세요. 알림에서 다시 열 수 있습니다.',
+    done: '바로 시작하기'
+  },
+  formerlyLine: classic => `이전 이름: ${classic}`
+}
+
 const fr: DiscoveryCopy = {
   classicNames: {
     sessions: 'Sessions',
@@ -544,10 +598,10 @@ const ar: DiscoveryCopy = {
   formerlyLine: classic => `سابقًا ${classic}`
 }
 
-const COPY: Record<BundledLocale, DiscoveryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale | 'ko', DiscoveryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar, ko }
 
 export function discoveryCopy(locale: string): DiscoveryCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
 export function useDiscoveryCopy(): DiscoveryCopy {

@@ -50,7 +50,7 @@ export interface AgentCapabilityCopy {
   }
 }
 
-const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
+const COPY: Record<BundledLocale | 'ko', AgentCapabilityCopy> = {
   en: {
     showAll: count => `Show all ${count}`,
     moreTools: count => `+${count} more`,
@@ -99,6 +99,56 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       onAgentDesc: 'This agent’s copy of each plugin. Removing one here doesn’t affect other agents.',
       inApp: 'Runs in the app',
       inAppDesc: 'Desktop plugins work for every agent at once. Switching or removing one here applies to all of them.'
+    }
+  },
+  ko: {
+    showAll: count => `모두 표시 (${count})`,
+    moreTools: count => `+${count}개 더 보기`,
+    less: '접기',
+    notAdded: '이 에이전트에 추가되지 않음',
+    notAddedDesc: '카탈로그에는 있지만 아직 이 에이전트에는 없습니다.',
+    tools: {
+      summary: (toolsets, tools) =>
+        `도구셋 ${toolsets}개 켜짐 · 도구 ${tools}개. 이 에이전트가 사용하지 않을 항목은 끄세요.`,
+      bannerTitle: '카탈로그에 더 많은 도구셋',
+      bannerBody: '검색, 미디어, 데스크톱 제어 등. 모두 내장되어 있습니다.',
+      onDesc: '도구셋은 소속 도구를 한 번에 켜거나 끕니다.',
+      offDesc: (shown, total) =>
+        shown < total
+          ? `${total}개 중 ${shown}개 표시 중. 하나를 켜면 이 에이전트에 도구가 생깁니다.`
+          : '하나를 켜면 이 에이전트에 도구가 생깁니다.',
+      otherKeys: '기타'
+    },
+    skills: {
+      summary: count =>
+        `이 에이전트에서 스킬 ${count}개가 켜져 있습니다. 사용하지 않을 스킬은 끄세요.`,
+      bannerTitle: '이 에이전트에 새 전문성 추가',
+      bannerBody: count => `바로 쓸 수 있는 스킬 ${count}개, 클릭 한 번으로 추가합니다.`,
+      browse: '스킬 카탈로그 둘러보기',
+      builtIn: '내장',
+      builtInDesc: (shown, total) =>
+        shown < total ? `모든 에이전트에 기본 포함됩니다. ${total}개 중 ${shown}개 표시 중.` : '모든 에이전트에 기본 포함됩니다.',
+      added: '카탈로그에서 추가됨',
+      addedDesc: '이 에이전트에만 설치됩니다. 제거해도 다른 에이전트에는 영향이 없습니다.'
+    },
+    connectors: {
+      bannerTitle: '내 앱을 채팅으로 가져오기',
+      bannerBody: '한 번 로그인하면 모든 에이전트에서 사용할 수 있습니다.',
+      browse: '앱 연결 및 MCP 서버 추가',
+      connected: '연결된 앱',
+      connectedDesc: '모든 에이전트가 한 번의 로그인을 공유합니다. 이 에이전트가 사용하지 않을 항목은 끄세요.',
+      servers: 'MCP 서버',
+      serversDesc: '이 에이전트에만 설치되며 고유한 서버 주소와 인수를 사용합니다.',
+      addServer: 'MCP 서버 추가'
+    },
+    plugins: {
+      bannerTitle: '플러그인으로 Hermes 확장',
+      bannerBody: count => `Nous와 커뮤니티의 플러그인 ${count}개.`,
+      browse: '플러그인 카탈로그 둘러보기',
+      onAgent: '이 에이전트에 설치됨',
+      onAgentDesc: '각 플러그인의 이 에이전트 전용 복사본입니다. 여기서 제거해도 다른 에이전트에는 영향이 없습니다.',
+      inApp: '앱에서 실행',
+      inAppDesc: '데스크톱 플러그인은 모든 에이전트에 동시에 적용됩니다. 여기서 켜기·끄기나 제거를 하면 모두에게 반영됩니다.'
     }
   },
   fr: {
@@ -495,7 +545,7 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
 }
 
 export function agentCapabilityCopy(locale: string): AgentCapabilityCopy {
-  return COPY[isBundledLocale(locale) ? locale : 'en']
+  return locale === 'ko' ? COPY.ko : COPY[isBundledLocale(locale) ? locale : 'en']
 }
 
 export function useAgentCapabilityCopy(): AgentCapabilityCopy {
